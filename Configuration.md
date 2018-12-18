@@ -1,4 +1,26 @@
 Configuration should be done via the `metrics` Gradle extension. 
+
+### Sanitize properties
+
+gradle-metrics-plugin collects Environment and System properties. There are times where sensitive information could be exposed by doing this. To avoid it, you can configure the plugin to sanitize either known keys or by regex. 
+
+#### Sanitize Regex
+
+```
+metrics {
+     sanitizedPropertiesRegex = "(?i).*\\_(TOKEN|KEY|SECRET|PASSWORD)\$"
+}
+```
+
+By default, the plugin will apply above's regex to prevent any environment or system property that ends with `_TOKEN`, `_KEY`, `_SECRET`, `_PASSWORD` from being exposed.
+
+#### Sanitize known keys
+
+```
+metrics {
+     sanitizedProperties = ["MY_TOKEN", "MY_SECRET"]
+}
+```
  
 ### Elasticsearch configuration  
  
