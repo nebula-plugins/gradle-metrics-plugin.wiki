@@ -39,6 +39,24 @@ metrics {
         metricsIndexMappingFile = 'loc/of/file' // location of the mapping file for creation of rolling metrics indices (optional)
     }
 
+Starting on v8.4.0, it is also possible to configure the full URI for ES. Example:
+
+```
+metrics {
+    dispatcherType = 'ES_HTTP'              // default is the Elasticsearch HTTP client. ES_CLIENT is also available.
+    fullURI = 'http://my-url/mypath:59300'              
+    indexName = 'myindexname'               // default is 'default'. Builds metrics and log data index names
+                                            // are derived from this setting (e.g. `build-metrics-default` and 
+                                            // `logstash-build-metrics-default-yyyyMM`)
+    rollingIndex = true                     // default is false. If true, appends `-yyyyMM` to build-metrics index.                                         
+              
+    esBasicAuthUsername = 'user'            // only for ES_HTTP.  If not set, no authentication will be used.
+    esBasicAuthPassword = 'pass'            // this value should be read in from a properties file
+    
+    metricsIndexMappingFile = 'loc/of/file' // location of the mapping file for creation of rolling metrics indices (optional)
+}
+```
+
 ### REST configuration 
  
     metrics {
